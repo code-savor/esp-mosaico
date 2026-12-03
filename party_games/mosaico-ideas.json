@@ -1,0 +1,49 @@
+{
+  "schema": "mosaico-ideas/project-release/1",
+  "project": {
+    "title": "Mosaico Party Games",
+    "content_type": "software",
+    "category_id": 26,
+    "boards": [
+      "camera"
+    ],
+    "tags": [
+      "party",
+      "games",
+      "pixel-3d",
+      "camera-ai",
+      "bottle-spin",
+      "dice",
+      "rps"
+    ]
+  },
+  "firmware": "build/party_games-system-update.irisfw",
+  "website": {
+    "readme": "web/README.md",
+    "changelog": "web/CHANGELOG.md",
+    "covers": [
+      "web/cover_1.png",
+      "web/cover_2.png",
+      "web/cover_3.png"
+    ]
+  },
+  "device": {
+    "default_locale": "en",
+    "presentations": {
+      "zh-CN": {
+        "mode": "generate",
+        "name": "莫赛科派对游戏",
+        "description": "4合1像素3D派对游戏：AI相机猜拳、转可乐瓶、触控猜拳、摇一摇骰子。",
+        "font": "ideas/font.ttf",
+        "icon": "ideas/icon.png"
+      },
+      "en": {
+        "mode": "generate",
+        "name": "Mosaico Party Games",
+        "description": "4-in-1 3D pixel party pack: Camera AI RPS, Cola Bottle Spin, Touch RPS & Shake Dice.",
+        "font": "ideas/font.ttf",
+        "icon": "ideas/icon.png"
+      }
+    }
+  }
+}

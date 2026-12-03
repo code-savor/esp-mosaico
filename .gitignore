@@ -1,0 +1,13 @@
+**/build*/
+**/managed_components/
+**/gen_bmgr_codes/
+**/sdkconfig
+**/sdkconfig.old
+**/.gateway/
+**/.codex-runs/
+**/dist/
+**/dependencies.lock
+**/assets/generated/
+**/__pycache__/
+**/*.py[cod]
+.DS_Store

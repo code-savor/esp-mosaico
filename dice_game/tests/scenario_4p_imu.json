@@ -1,0 +1,39 @@
+{
+  "events": [
+    {"frame": 2, "type": "pointer", "track": 1, "x": 374, "y": 306, "pressed": true},
+    {"frame": 3, "type": "pointer", "track": 1, "x": 374, "y": 306, "pressed": false},
+    {"frame": 5, "type": "pointer", "track": 2, "x": 374, "y": 306, "pressed": true},
+    {"frame": 6, "type": "pointer", "track": 2, "x": 374, "y": 306, "pressed": false},
+    {"frame": 9, "type": "pointer", "track": 3, "x": 240, "y": 390, "pressed": true},
+    {"frame": 10, "type": "pointer", "track": 3, "x": 240, "y": 390, "pressed": false},
+
+    {"frame": 12, "type": "imu", "x": 0.0, "y": 0.0, "z": 1.0},
+    {"frame": 14, "type": "imu", "x": 1.8, "y": -1.2, "z": 1.6},
+    {"frame": 15, "type": "imu", "x": -1.7, "y": 1.4, "z": 0.3},
+    {"frame": 17, "type": "imu", "x": 1.9, "y": -1.1, "z": 1.8},
+    {"frame": 19, "type": "imu", "x": -1.6, "y": 1.3, "z": 0.4},
+    {"frame": 21, "type": "imu", "x": 1.5, "y": -1.0, "z": 1.5},
+    {"frame": 23, "type": "imu", "x": 0.0, "y": 0.0, "z": 1.0},
+
+    {"frame": 80, "type": "pointer", "track": 4, "x": 240, "y": 390, "pressed": true},
+    {"frame": 82, "type": "pointer", "track": 4, "x": 240, "y": 390, "pressed": false},
+
+    {"frame": 85, "type": "pointer", "track": 5, "x": 240, "y": 390, "pressed": true},
+    {"frame": 97, "type": "pointer", "track": 5, "x": 240, "y": 390, "pressed": false},
+
+    {"frame": 155, "type": "pointer", "track": 6, "x": 240, "y": 390, "pressed": true},
+    {"frame": 157, "type": "pointer", "track": 6, "x": 240, "y": 390, "pressed": false},
+
+    {"frame": 160, "type": "pointer", "track": 7, "x": 240, "y": 390, "pressed": true},
+    {"frame": 172, "type": "pointer", "track": 7, "x": 240, "y": 390, "pressed": false},
+
+    {"frame": 230, "type": "pointer", "track": 8, "x": 240, "y": 390, "pressed": true},
+    {"frame": 232, "type": "pointer", "track": 8, "x": 240, "y": 390, "pressed": false},
+
+    {"frame": 235, "type": "pointer", "track": 9, "x": 240, "y": 390, "pressed": true},
+    {"frame": 247, "type": "pointer", "track": 9, "x": 240, "y": 390, "pressed": false},
+
+    {"frame": 305, "type": "pointer", "track": 10, "x": 240, "y": 390, "pressed": true},
+    {"frame": 307, "type": "pointer", "track": 10, "x": 240, "y": 390, "pressed": false}
+  ]
+}

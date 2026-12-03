@@ -1,0 +1,18 @@
+{
+  "schema": "raylib-lite-game-sim/v1",
+  "sources": [
+    "main/game_entry.c",
+    "components/app_game/app_game.c",
+    "components/app_game/cam_rps_game.c",
+    "components/app_game/bottle_game.c",
+    "components/app_game/rps_game.c",
+    "components/app_game/dice_game.c",
+    "components/app_game_runtime/app_game_runtime.c",
+    "components/app_game_runtime/home_view.c",
+    "components/app_game_runtime/cam_rps_view.c",
+    "components/app_game_runtime/bottle_view.c",
+    "components/app_game_runtime/rps_view.c",
+    "components/app_game_runtime/dice_view.c",
+    "components/app_game_runtime/kr_font.c"
+  ]
+}

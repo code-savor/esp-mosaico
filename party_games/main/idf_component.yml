@@ -1,0 +1,6 @@
+dependencies:
+  idf: ">=6.2"
+  espressif2022/raylib-lite-engine: "==0.1.1"
+  espressif/esp_video: "^2.4.1"
+  espressif/hand_detect: "^0.2.1"
+  espressif/hand_gesture_recognition: "^0.2.1"
