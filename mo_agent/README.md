@@ -1,0 +1,75 @@
+# mo_agent
+
+A minimal Raylib Lite game: the first frame is an empty black canvas. No example
+gameplay, atlas, sounds, asset generation pipeline or game resource partition is
+included. The shared native launcher presents the RGB565 frame through the selected
+ESP-Mosaico Board and supplies touch, Iris and first-frame health handling.
+
+From the workspace root:
+
+```sh
+python mosaico.py game sim --project projects/mo_agent
+python mosaico.py game sim --project projects/mo_agent --headless --frames 120
+python mosaico.py game build --project projects/mo_agent
+python mosaico.py iris system-update --project projects/mo_agent
+```
+
+Run `python mosaico.py recover` before first installation on a blank or unverified
+device. New applications, changed layouts or external resources use
+`iris system-update`. The immutable Vibe Mode partitions and OTA routing are
+already configured; the engine starts Iris and accepts the image after its first
+frame. USB High-Speed remains owned by Iris. Physical input/display behavior
+still requires device validation after Host checks.
+
+To add an Iris UART link, run from the generated project directory with ESP-IDF
+activated:
+
+```sh
+idf.py -B build-uart -D SDKCONFIG_DEFAULTS=sdkconfig.uart.defaults build
+```
+
+For USB Serial/JTAG, replace `uart` with `usj` in the build directory and overlay
+filename. The game CMake helper loads its base defaults before the selected
+overlay. These optional overlays retain the default transports. UART uses the
+UART0 console pins at 115200 baud. Separate build directories keep each generated
+`sdkconfig` independent; changing defaults does not override an existing config.
+
+- `components/app_game`: pure C state and gameplay rules, no graphics dependency.
+- `components/app_game_runtime`: Engine input/lifecycle adapter, rendering and JSON.
+- `components/app_game_runtime/private/game_config.h`: identity, pixel dimensions
+  and tick frequency; never included by another component.
+- `main/game_entry.c`: selects the adapter for the unchanged Engine module ABI.
+- `game.sim.json`: explicit list of the same sources used by the Host module.
+
+Dependencies flow `main -> app_game_runtime -> app_game`, with the Engine as a
+platform dependency of the runtime. The model never depends on its caller or on
+rendering. Public headers live under each component's `include/`; internal state
+and configuration stay private. Component READMEs document contracts and usage.
+
+Keep new application components cohesive and prefixed `app_`; keep dependencies
+acyclic and entry points limited to composition/startup. Exchange handles and
+value snapshots, never extern business globals or private structures. Keep public
+API comments within three lines; put detailed contracts in the component README
+and document units/ranges beside fields. Add an
+abstraction only when a concrete independent responsibility requires it.
+Third-party code retains upstream names. Pins and workspace overrides live in
+`main/idf_component.yml` and the root CMake configuration. Apply local patches in
+a dedicated dependency checkout selected by `override_path`; never edit
+`managed_components/` in place. The prefix hook checks naming;
+code review and behavior tests establish architectural and API correctness.
+
+Git, editor and hook entry files stay at the root; format rules, project policy
+and hook setup instructions live in `tools/quality/`.
+
+Host state exposes `phase`, `tick`, `pointer_x`, `pointer_y`, `pointer_down` and
+`state_hash` for automation. Touch/pointer input records coordinates without
+drawing a cursor. Pause/resume/reset are wired for Host controls and replay;
+there are no gameplay keyboard bindings yet. Add each new input behavior to the
+shared model and map it from the device and Host adapters.
+
+Host needs a C compiler and Pillow, and uses the same C renderer as firmware.
+Firmware needs the pinned workspace ESP-IDF and initialized BSP and utils.
+The CLI downloads the pinned Engine tools and Registry runtime on demand, and
+prepares missing Board Manager code before compiling; no manual `idf.py bmgr`
+step is needed. Existing product Board configurations are checked and preserved.
+Before using any other Raylib API, check the engine's supported public headers.

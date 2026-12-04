@@ -1,0 +1,12 @@
+{
+  "schema": "raylib-lite-game-sim/v1",
+  "sources": [
+    "main/game_entry.c",
+    "components/app_game/app_game.c",
+    "components/app_game_runtime/app_game_runtime.c",
+    "components/app_game_runtime/agent_view.c",
+    "components/app_game_runtime/kr_font.c",
+    "components/app_game_runtime/kr_font_data.c",
+    "components/app_game_runtime/qr_encode.c"
+  ]
+}

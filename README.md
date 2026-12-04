@@ -18,6 +18,14 @@ ESP-Mosaico (ESP32-S31, 480×480 R60 AMOLED)용 커스텀 앱 저장소입니다
 - **터치 가위바위보**: 터치 기반 빠른 1P vs CPU 운빨 게임
 - **주사위 배틀**: 1~8명 멀티플레이 + IMU 흔들기 3D 픽셀 주사위 대결
 
+### 3. `mo_agent/` — AI 음성·비전·웹 검색 어시스턴트 (Mo Agent)
+온보드 ES8311 마이크/스피커, 좌측 마그네틱 DVP 카메라(`SC101IOT`/`OV3640`), Wi-Fi를 결합한 OpenAI 멀티모달 AI 에이전트입니다.
+- **음성 파이프라인**: 16 kHz 녹음(길게 누르기 / 탭 토글 / 전면 AI 물리 버튼) → OpenAI STT(`gpt-4o-mini-transcribe` / `whisper-1`) → `/v1/responses`(`gpt-6-luna` 기본, reasoning effort 조절) → 24 kHz PCM 스트리밍 TTS
+- **카메라 Vision**: 좌측 DVP 카메라 스냅샷 + 하드웨어 JPEG 인코딩 + 화면 88×88 실시간 썸네일 표시 (`SC101IOT` PCLK 보정 및 3-버퍼 재시도 적용)
+- **실시간 웹 검색**: OpenAI `web_search` 툴 연동(한국어 모드 지역 `KR`, `[WEB]` 배지 표시, 설정 메뉴 ON/OFF)
+- **스마트 멀티 Wi-Fi 로밍 & 모바일 QR 설정**: 기본/보조 Wi-Fi 자동 Failover 및 재스캔, 기기 내 1-tap SSID 전환, SoftAP + mDNS(`mo-agent.local/setup`) 모바일 포털로 API Key·Wi-Fi·모델 설정
+- **캐릭터 UI & 설정**: 스무스 벡터 스마일리(시선 IMU 추적, 휘파람·꾸벅꾸벅 졸기·당황 땀방울 감정 표현, 촬영 시 카메라 눈), 원형 하단 도크(카메라/마이크/TTS), 인라인 볼륨 슬라이더 & 한/영 전환
+
 > **참고**: `dice_game/`과 `rps_game/`은 위 `party_games/`로 통합하기 전에 제작한 초기 단일 프로토타입 폴더입니다.
 
 ## 빌드 및 실행 방법
